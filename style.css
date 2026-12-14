@@ -1,0 +1,456 @@
+:root {
+  --pink: #f72585;
+  --yellow: #bde9ff;
+  --blue: #bde9ff;
+  --baby: #ffe5f0;
+  --paper: #fffcfe;
+  --ink: #211820;
+  --purple: #a51d48;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 12px;
+}
+body {
+  margin: 0;
+  background: var(--baby);
+  color: var(--ink);
+  font:
+    14px/1.6 Arial,
+    Helvetica,
+    sans-serif;
+  background-image: radial-gradient(#f7258530 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+a {
+  color: var(--purple);
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: #a30049;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 4px;
+}
+.site {
+  max-width: 1120px;
+  margin: 24px auto;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 8px 8px var(--pink);
+}
+.utility {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 7px 20px;
+  font:
+    11px/1.5 "Courier New",
+    monospace;
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: space-between;
+}
+header {
+  text-align: center;
+  padding: 30px 80px 24px;
+  position: relative;
+  background: var(--paper);
+}
+.kicker {
+  font:
+    11px "Courier New",
+    monospace;
+  letter-spacing: 3px;
+  margin: 0 0 12px;
+}
+.masthead {
+  display: block;
+  font:
+    italic 900 clamp(40px, 7.5vw, 88px)/1 Georgia,
+    serif;
+  letter-spacing: -4px;
+  color: var(--pink);
+  text-decoration: none;
+  text-shadow: 3px 3px var(--baby);
+}
+.masthead:hover {
+  color: var(--pink);
+}
+.tagline {
+  font:
+    italic 17px Georgia,
+    serif;
+  margin: 12px 0 0;
+}
+.stamp {
+  position: absolute;
+  right: 18px;
+  top: 30px;
+  background: var(--yellow);
+  border: 1px dashed var(--ink);
+  padding: 10px;
+  font:
+    bold 10px/1.3 "Courier New",
+    monospace;
+  transform: rotate(10deg);
+}
+nav {
+  display: flex;
+  justify-content: center;
+  background: var(--pink);
+  border-block: 2px solid var(--ink);
+  flex-wrap: wrap;
+}
+nav a {
+  padding: 13px 25px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  border-inline: 1px solid #21182035;
+}
+nav a:hover,
+nav a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.ticker {
+  background: var(--yellow);
+  text-align: center;
+  padding: 9px 12px;
+  font:
+    bold 11px/1.5 "Courier New",
+    monospace;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--ink);
+}
+.layout {
+  display: grid;
+  grid-template-columns: 175px minmax(0, 1fr) 190px;
+  gap: 25px;
+  padding: 27px 22px;
+}
+aside {
+  font-size: 12px;
+}
+aside h3 {
+  font: bold 11px/1.5 Arial;
+  letter-spacing: 1px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 7px;
+  margin: 0 0 10px;
+}
+aside p {
+  margin: 0 0 20px;
+}
+.ad {
+  border: 3px double var(--pink);
+  background: var(--baby);
+  padding: 18px 8px;
+  text-align: center;
+  transform: rotate(-3deg);
+  margin: 28px 0;
+}
+.ad small {
+  font:
+    10px "Courier New",
+    monospace;
+}
+.ad strong {
+  display: block;
+  font: italic bold 30px/1 Georgia;
+  color: #a0004c;
+  margin: 15px 0;
+}
+.ad span {
+  font-size: 10px;
+}
+.section-intro {
+  border-bottom: 3px solid var(--ink);
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+}
+.eyebrow {
+  background: var(--yellow);
+  font:
+    bold 11px "Courier New",
+    monospace;
+  padding: 4px 7px;
+}
+h1 {
+  font: italic bold 40px/1.1 Georgia;
+  margin: 12px 0;
+}
+h1 + p {
+  margin: 0;
+  font-size: 13px;
+}
+.record-label {
+  font:
+    10px/1.5 "Courier New",
+    monospace;
+  letter-spacing: 1px;
+  color: #755268;
+  text-transform: uppercase;
+}
+article {
+  padding: 0 0 24px;
+  margin: 0 0 24px;
+  border-bottom: 2px dotted #d7abc1;
+  overflow-wrap: anywhere;
+}
+article h2 {
+  font:
+    bold 28px/1.12 Georgia,
+    serif;
+  letter-spacing: -0.5px;
+  margin: 8px 0 12px;
+  color: #a2004d;
+}
+article p {
+  margin: 9px 0 14px;
+}
+.source {
+  font: bold 12px Arial;
+}
+.sticker {
+  background: var(--yellow);
+  border: 1px dashed var(--ink);
+  padding: 18px 5px;
+  text-align: center;
+  font: bold 16px/1.5 Georgia;
+  transform: rotate(3deg);
+  margin: 5px 0 28px;
+}
+.bluebox {
+  padding: 12px;
+  background: var(--blue);
+  margin: 24px 0;
+}
+.bluebox h3 {
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+}
+.bluebox a {
+  font-weight: bold;
+}
+summary {
+  color: var(--purple);
+  cursor: pointer;
+}
+details p {
+  margin-top: 12px;
+}
+.comparison {
+  background: var(--blue);
+  border-left: 4px solid var(--ink);
+  padding: 12px 15px;
+  margin: 15px 0;
+}
+.comparison span {
+  font:
+    10px "Courier New",
+    monospace;
+  letter-spacing: 1px;
+}
+.comparison p {
+  margin: 5px 0;
+  font-family: Georgia, serif;
+}
+.artist {
+  font-size: 12px;
+}
+.music .section-intro {
+  background: var(--blue);
+  padding: 18px;
+}
+.music article h2 {
+  color: var(--purple);
+}
+#about {
+  padding: 25px;
+  border-top: 2px solid var(--ink);
+  background: var(--baby);
+}
+#about h2 {
+  font: italic bold 25px Georgia;
+  margin: 0 0 10px;
+}
+#about p {
+  max-width: 760px;
+}
+.small {
+  font-size: 12px;
+}
+footer {
+  text-align: center;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 20px;
+  font:
+    11px/1.8 "Courier New",
+    monospace;
+}
+footer span {
+  color: var(--baby);
+}
+.skip {
+  position: absolute;
+  left: 10px;
+  top: -100px;
+  background: var(--yellow);
+  padding: 10px;
+  z-index: 10;
+}
+.skip:focus {
+  top: 10px;
+}
+@media (max-width: 900px) {
+  .site {
+    margin: 15px;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 175px;
+  }
+  .left {
+    grid-column: 1/-1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 15px;
+  }
+  .left h3,
+  .left p {
+    margin: 0;
+  }
+  .left .ad,
+  .left h3:nth-of-type(2),
+  .left h3:nth-of-type(2) + p {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .site {
+    margin: 8px;
+    box-shadow: 3px 3px var(--pink);
+  }
+  header {
+    padding: 28px 12px;
+  }
+  .stamp {
+    display: none;
+  }
+  .masthead {
+    letter-spacing: -2px;
+  }
+  .kicker {
+    letter-spacing: 1px;
+  }
+  .layout {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 15px;
+    gap: 20px;
+  }
+  .left {
+    font-size: 11px;
+  }
+  .right {
+    border-top: 2px solid var(--ink);
+    padding-top: 20px;
+  }
+  .sticker {
+    transform: none;
+  }
+  nav a {
+    padding: 12px 10px;
+    font-size: 10px;
+  }
+  .utility {
+    padding: 7px 10px;
+    font-size: 9px;
+  }
+  h1 {
+    font-size: 34px;
+  }
+  article h2 {
+    font-size: 26px;
+  }
+  .ticker {
+    font-size: 10px;
+  }
+  .bluebox {
+    margin: 15px 0;
+  }
+  #about {
+    padding: 20px 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Full-screen glitter video behind the archive. */
+body {
+  background-image: none;
+  isolation: isolate;
+}
+.background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .background-video {
+    display: none;
+  }
+}
+
+/* Gossip decks and archive photographs. */
+.gossip-subtitle {
+  font:
+    italic bold 18px/1.4 Georgia,
+    serif;
+  color: var(--ink);
+  margin: 10px 0 18px;
+  overflow-wrap: break-word;
+}
+.article-image {
+  margin: 18px 0;
+  background: var(--baby);
+  border: 1px solid var(--ink);
+  padding: 7px;
+  box-shadow: 4px 4px var(--pink);
+}
+.article-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: contain;
+  background: var(--paper);
+}
+@media (max-width: 600px) {
+  .gossip-subtitle {
+    font-size: 17px;
+  }
+  .article-image {
+    padding: 5px;
+    box-shadow: 3px 3px var(--pink);
+  }
+}

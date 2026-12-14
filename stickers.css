@@ -1,0 +1,41 @@
+/* Small, tilted cutouts. Decorations have their own space, leaving prose clear. */
+.meme-sticker{display:block;position:relative;width:82px;z-index:2;line-height:0;transform:rotate(-10deg);filter:drop-shadow(2px 3px 1px #83213b30)}
+.meme-sticker img{display:block;width:100%;height:auto;max-height:100px;object-fit:contain;background:transparent;user-select:none}
+.sticker-scatter{clear:both;position:relative;min-height:66px;margin:0 5px 0;display:flow-root}
+.sticker-scatter .sticker-right{float:right;margin-right:5px;transform:rotate(10deg)}
+.sticker-scatter .sticker-left{float:left;margin-left:8px;transform:rotate(-12deg)}
+.sticker-scatter .sticker-up{margin-top:-8px;margin-bottom:8px}
+.sticker-scatter .sticker-down{margin-top:5px;margin-bottom:3px}
+.sticker-scatter .meme-sticker:has(img[src*="glitter-star"]),.sticker-scatter .meme-sticker:has(img[src*="pink-sparkle"]){width:56px}
+.sticker-scatter .meme-sticker:has(img[src*="kiss"]){width:70px}
+.header-kiss{position:absolute;left:22px;top:40px;width:62px;transform:rotate(-19deg)}
+.header-star{position:absolute;right:29px;bottom:10px;width:42px;transform:rotate(14deg)}
+.credits-graphic{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;transform:rotate(-4deg);margin:22px 0}
+.credits-graphic img{display:block;width:100%;height:auto;background:transparent}
+.layout-editing .meme-sticker{cursor:grab;touch-action:none}
+@media(max-width:600px){.header-kiss{left:6px;top:8px;width:32px}.header-star{right:7px;bottom:7px;width:27px}.meme-sticker{width:66px}.meme-sticker img{max-height:80px}.sticker-scatter{min-height:55px;margin:0}.sticker-scatter .meme-sticker:has(img[src*="glitter-star"]),.sticker-scatter .meme-sticker:has(img[src*="pink-sparkle"]){width:43px}}
+
+/* More stickers straddle the frame and the glitter outside it. */
+body{overflow-x:clip}
+.site{overflow:visible}
+.edge-sticker{position:absolute;z-index:510;width:94px}
+.edge-sticker img{max-height:none}
+.edge-gem-pink{left:-43px;top:310px;width:90px;transform:rotate(-17deg)}
+.edge-gem-blue{right:-33px;top:26%;width:73px;transform:rotate(16deg)}
+.edge-kitty{left:-47px;top:42%;width:108px;transform:rotate(-12deg)}
+.edge-nooo{right:-42px;top:54%;width:100px;transform:rotate(11deg)}
+.edge-thinking{left:-35px;top:71%;width:90px;transform:rotate(-16deg)}
+.edge-regina{right:-35px;top:87%;width:102px;transform:rotate(10deg)}
+.edge-regina img{border:3px solid #fff5fb;box-shadow:2px 3px 0 #a51d4845}
+.layout-editing .edge-sticker{position:absolute}
+@media(max-width:700px){.edge-sticker{width:48px}.edge-gem-pink,.edge-kitty,.edge-thinking{left:-4px}.edge-gem-blue,.edge-nooo,.edge-regina{right:-4px}.edge-gem-pink{top:225px}.edge-kitty,.edge-nooo{width:55px}.edge-regina{width:56px}}
+
+/* Gentle motion inside the wrapper preserves saved sticker positions and tilts. */
+@keyframes sticker-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.meme-sticker>img,.credits-graphic>img{animation:sticker-bob 3.2s ease-in-out infinite}
+.meme-sticker:nth-child(2n)>img{animation-duration:3.7s;animation-delay:-1.3s}
+.meme-sticker:nth-child(3n)>img{animation-duration:2.9s;animation-delay:-2.1s}
+.meme-sticker img[src*=star]{animation-delay:-.8s}
+.meme-sticker img[src*=reaction]{animation-delay:-1.9s}
+.layout-editing .meme-sticker>img,.layout-editing .credits-graphic>img{animation:none}
+@media(prefers-reduced-motion:reduce){.meme-sticker>img,.credits-graphic>img{animation:none}}

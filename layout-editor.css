@@ -1,0 +1,15 @@
+.layout-editor{position:fixed;bottom:12px;left:12px;z-index:10000;max-width:min(480px,calc(100vw - 24px));padding:9px;background:#fff5fb;color:#211820;border:3px ridge #f2a5bd;box-shadow:3px 3px #a51d48;font:12px/1.5 Verdana,sans-serif}.layout-editor button{font:bold 12px/1.4 Tahoma,sans-serif;border:2px outset #ffd0df;background:#bde9ff;color:#491827;padding:7px 10px;cursor:pointer}.layout-editor button:focus-visible{outline:3px solid #a51d48;outline-offset:2px}.layout-editor-tools{padding-top:8px}.layout-editor-tools[hidden]{display:none}.layout-editor-actions{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}.layout-editor small{display:block;font-size:11px}.layout-editor [role=status]{margin:5px 0 0;font-size:11px}.layout-editor [role=status]:empty{display:none}.layout-editing [data-layout-key]{outline:1px dashed #a00068;outline-offset:3px;cursor:grab;touch-action:none;user-select:none;position:relative}.layout-editing [data-layout-key]:focus{outline:2px solid #a51d48}.layout-editing [data-layout-key].layout-dragging{z-index:99;cursor:grabbing;outline:2px solid #a51d48}.layout-editing article{overflow:visible!important}@media print{.layout-editor{display:none}}
+
+/* Stickers float above any part of the site, rather than staying in an article. */
+.site{position:relative}
+.site .free-sticker{position:absolute!important;float:none!important;margin:0!important;padding:0!important;max-width:none;z-index:500;line-height:0}
+.site .free-sticker img{width:100%;height:auto;max-height:none;object-fit:contain}
+.layout-editing .site .free-sticker{position:absolute!important;touch-action:none;cursor:grab}
+.layout-editing .selected-sticker{outline:3px solid #a51d48!important;outline-offset:5px}
+.layout-editor .sticker-controls{border-top:1px dashed #a51d48;border-bottom:1px dashed #a51d48;padding:8px 0;margin-top:8px}
+.layout-editor .sticker-controls[hidden]{display:none}
+.layout-editor .sticker-controls label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.layout-editor .sticker-controls input[type=range]{width:200px;max-width:100%;accent-color:#a51d48}
+.layout-editor .sticker-controls output{min-width:45px}
+
+.layout-editing .header-kiss,.layout-editing .header-star{position:absolute}

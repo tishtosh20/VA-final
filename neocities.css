@@ -1,0 +1,658 @@
+/* Late-90s display lettering + homemade gossip-web styling.
+   System-font interpretations of the supplied Fonts In Use references;
+   no unlicensed commercial font files are distributed. */
+:root {
+  --pink: #f72585;
+  --yellow: #bde9ff;
+  --blue: #bde9ff;
+  --baby: #ffe5f0;
+  --paper: #fffcfe;
+  --ink: #211820;
+  --purple: #a51d48;
+}
+body {
+  font-family: Verdana, Tahoma, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.site {
+  max-width: 1080px;
+  margin: 25px auto;
+  border: 5px ridge #ffd1ec;
+  outline: 2px solid var(--ink);
+  box-shadow: 10px 10px 0 #a51d4875;
+  background: #fff3fa;
+}
+.utility {
+  background: linear-gradient(#bf4167, #491827);
+  border-bottom: 2px solid #ffb8df;
+  font:
+    bold 11px/1.6 "Courier New",
+    monospace;
+  color: white;
+}
+header {
+  background: radial-gradient(
+    ellipse at center,
+    #fff 0%,
+    #ffe5f0 55%,
+    #f7a4d5 100%
+  );
+  padding: 35px 80px 28px;
+  overflow: hidden;
+  border-bottom: 3px double #a51d48;
+}
+header:before,
+header:after {
+  content: "✦";
+  position: absolute;
+  color: var(--purple);
+  font-size: 42px;
+  text-shadow: 2px 2px white;
+  pointer-events: none;
+}
+header:before {
+  left: 24px;
+  top: 40px;
+  transform: rotate(-15deg);
+}
+header:after {
+  right: 35px;
+  bottom: 12px;
+  font-size: 30px;
+}
+.kicker {
+  font:
+    bold 11px/1.5 "Courier New",
+    monospace;
+  letter-spacing: 2px;
+  color: #75213d;
+}
+.masthead {
+  font-family: Impact, "Arial Black", "Helvetica Neue", sans-serif;
+  font-style: normal;
+  font-weight: 900;
+  font-size: clamp(44px, 7.8vw, 90px);
+  line-height: 1.05;
+  letter-spacing: -3px;
+  text-transform: uppercase;
+  color: var(--pink);
+  -webkit-text-stroke: 1px #741745;
+  text-shadow:
+    2px 2px 0 #fff,
+    4px 4px 0 #a51d48,
+    6px 6px 0 #bde9ff;
+  transform: rotate(-3deg);
+  padding: 8px 0 12px;
+}
+.tagline {
+  font:
+    700 18px/1.4 "Comic Sans MS",
+    "Chalkboard SE",
+    cursive;
+  color: #a51d48;
+  transform: rotate(-2deg);
+  margin-top: 7px;
+}
+.stamp {
+  background: var(--yellow);
+  border: 3px double #a51d48;
+  box-shadow: 3px 3px 0 #f72585;
+  font:
+    bold 10px/1.4 "Courier New",
+    monospace;
+  right: 14px;
+  top: 14px;
+  z-index: 1;
+}
+nav {
+  gap: 8px;
+  padding: 10px;
+  background: repeating-linear-gradient(
+    135deg,
+    #f72585 0 8px,
+    #e91a79 8px 16px
+  );
+  border-block: 2px solid #a51d48;
+}
+nav a {
+  background: linear-gradient(#fff, #f9cce5);
+  border: 3px outset #ffc9e7;
+  color: #8d2344;
+  font:
+    bold 12px/1.4 Tahoma,
+    Verdana,
+    sans-serif;
+  padding: 9px 16px;
+  text-decoration: underline;
+  box-shadow: 2px 2px 0 #67204e;
+}
+nav a:hover,
+nav a[aria-current] {
+  background: var(--yellow);
+  color: var(--ink);
+  border: 3px inset #e0f4ff;
+}
+.ticker {
+  font:
+    bold 12px/1.7 "Courier New",
+    monospace;
+  background: var(--yellow);
+  color: #4c1740;
+  border-block: 2px dotted var(--pink);
+  letter-spacing: 0;
+  padding: 8px;
+}
+.layout {
+  grid-template-columns: 155px minmax(0, 1fr) 175px;
+  gap: 18px;
+  padding: 20px 16px;
+  background: linear-gradient(
+    90deg,
+    #ffe5f0 0 174px,
+    #fffcfe 174px calc(100% - 194px),
+    #ffe5f0 calc(100% - 194px)
+  );
+}
+aside {
+  font:
+    12px/1.65 Tahoma,
+    Verdana,
+    sans-serif;
+}
+aside h3 {
+  background: linear-gradient(#e26c91, #a51d48);
+  color: #fff;
+  border: 2px outset #ffc2d5;
+  font:
+    bold 12px/1.5 "Arial Black",
+    Arial,
+    sans-serif;
+  letter-spacing: 0.5px;
+  padding: 5px 7px;
+  text-shadow: 1px 1px #641a32;
+}
+aside p {
+  padding: 0 5px;
+}
+.left > a {
+  display: block;
+  margin: 12px 4px;
+  font-weight: bold;
+}
+.ad {
+  background: var(--yellow);
+  border: 4px double #a51d48;
+  box-shadow: 3px 3px var(--pink);
+  transform: rotate(-4deg);
+  padding: 16px 6px;
+}
+.ad strong {
+  font:
+    900 29px/1 Impact,
+    "Arial Black",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #a51d48;
+  text-shadow: 1px 1px #fff;
+}
+.ad small,
+.ad span {
+  font:
+    11px/1.4 "Courier New",
+    monospace;
+}
+.section-intro,
+.music .section-intro {
+  position: relative;
+  background: var(--baby);
+  padding: 15px 13px;
+  border: 3px double var(--pink);
+  box-shadow: 3px 3px #bde9ff;
+  margin-bottom: 28px;
+}
+.music .section-intro {
+  background: var(--blue);
+}
+.eyebrow {
+  display: inline-block;
+  background: var(--yellow);
+  border: 1px solid var(--ink);
+  transform: rotate(-4deg);
+  font:
+    bold 11px/1.4 "Courier New",
+    monospace;
+  box-shadow: 2px 2px var(--pink);
+}
+h1 {
+  font:
+    900 37px/1.05 Impact,
+    "Arial Black",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #a51d48;
+  text-shadow: 2px 2px #fff;
+  margin: 13px 0 10px;
+}
+.section-intro p {
+  font:
+    12px/1.5 Verdana,
+    sans-serif;
+}
+article {
+  position: relative;
+  background: var(--paper);
+  padding: 0 0 28px;
+  margin-bottom: 27px;
+  border-bottom: 3px dotted var(--pink);
+  overflow-wrap: break-word;
+}
+article:after {
+  content: "★  ★  ★";
+  display: block;
+  text-align: center;
+  color: #a51d48;
+  font-size: 13px;
+  letter-spacing: 9px;
+  margin-top: 20px;
+}
+.record-label {
+  font:
+    bold 10px/1.5 "Courier New",
+    monospace;
+  background: var(--yellow);
+  border-left: 4px solid var(--pink);
+  padding: 4px 7px;
+  color: #542041;
+  letter-spacing: 0.5px;
+}
+article h2,
+.music article h2 {
+  font:
+    900 30px/1.08 Impact,
+    "Arial Black",
+    "Arial Narrow",
+    sans-serif;
+  letter-spacing: 0.1px;
+  color: #a5005b;
+  text-transform: uppercase;
+  margin: 13px 0 10px;
+  text-shadow: 1px 1px var(--baby);
+}
+.music article h2 {
+  color: #a51d48;
+}
+.gossip-subtitle {
+  font:
+    bold 16px/1.45 "Comic Sans MS",
+    "Chalkboard SE",
+    cursive;
+  color: #8d2344;
+  margin: 9px 0 18px;
+}
+.article-image {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  margin: 18px 0 20px;
+}
+.article-image img {
+  background: transparent;
+  max-height: 510px;
+  filter: drop-shadow(3px 4px 0 #e97db5);
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.source {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #fff0f5;
+  border: 2px outset #ffc2d5;
+  font:
+    bold 12px/1.5 Tahoma,
+    sans-serif;
+  color: #a51d48;
+}
+.source:hover {
+  background: var(--yellow);
+  color: #211820;
+}
+.source:active {
+  border-style: inset;
+}
+.sticker {
+  background: var(--yellow);
+  border: 4px double #a5005b;
+  box-shadow: 4px 4px #f72585;
+  font:
+    900 15px/1.6 "Arial Black",
+    Arial,
+    sans-serif;
+  transform: rotate(5deg);
+  padding: 14px 3px;
+}
+.bluebox {
+  background: var(--blue);
+  border: 3px ridge #d7f1ff;
+  padding: 9px;
+  box-shadow: 3px 3px #a51d48;
+}
+.bluebox h3 {
+  border: 0;
+  text-shadow: none;
+  background: transparent;
+  color: #542041;
+}
+.comparison {
+  border: 3px ridge #bde9ff;
+  background: #e8f7ff;
+  padding: 10px 12px;
+}
+.comparison p {
+  font:
+    bold 14px/1.5 Tahoma,
+    sans-serif;
+}
+.comparison span {
+  font:
+    bold 10px "Courier New",
+    monospace;
+  color: #542041;
+}
+.artist {
+  font:
+    bold 12px/1.6 "Courier New",
+    monospace;
+}
+details {
+  border: 1px dashed #a51d48;
+  padding: 9px;
+  background: #fff4fb;
+}
+summary {
+  font-weight: bold;
+  color: #a51d48;
+}
+#about {
+  background: #ffe5f0;
+  border-top: 4px double #a51d48;
+}
+#about h2 {
+  font:
+    900 25px/1.2 Impact,
+    "Arial Black",
+    sans-serif;
+  text-transform: uppercase;
+  color: #a51d48;
+}
+footer {
+  border-top: 3px outset #ffd0df;
+  background: #491827;
+  color: white;
+  font:
+    bold 11px/1.8 "Courier New",
+    monospace;
+}
+@media (max-width: 900px) {
+  .site {
+    margin: 16px;
+  }
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 175px;
+    background: var(--paper);
+  }
+  .left {
+    background: var(--baby);
+    border: 2px dotted var(--pink);
+    padding: 10px;
+  }
+  .left h3 {
+    margin: 0;
+  }
+  .left p {
+    padding: 0;
+  }
+  .left > a {
+    margin: 0;
+  }
+}
+@media (max-width: 600px) {
+  .site {
+    margin: 10px;
+    border-width: 3px;
+    box-shadow: 4px 4px #a51d48;
+  }
+  .layout {
+    display: flex;
+    padding: 15px 12px;
+    gap: 22px;
+  }
+  header {
+    padding: 27px 14px 21px;
+  }
+  .masthead {
+    font-size: clamp(34px, 10vw, 60px);
+    letter-spacing: -1px;
+    -webkit-text-stroke: 0.5px #741745;
+    text-shadow:
+      1px 1px white,
+      3px 3px #a51d48;
+    transform: rotate(-2deg);
+  }
+  header:before,
+  header:after {
+    display: none;
+  }
+  .kicker {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .tagline {
+    font-size: 16px;
+  }
+  nav {
+    gap: 6px;
+    padding: 8px 5px;
+  }
+  nav a {
+    font-size: 10px;
+    padding: 8px 6px;
+    border-width: 2px;
+  }
+  nav a:hover,
+  nav a[aria-current] {
+    border-width: 2px;
+  }
+  h1 {
+    font-size: 32px;
+  }
+  article h2,
+  .music article h2 {
+    font-size: 27px;
+  }
+  .gossip-subtitle {
+    font-size: 15px;
+  }
+  .right {
+    background: var(--baby);
+    border: 2px dotted var(--pink);
+    padding: 14px;
+  }
+  .sticker {
+    transform: none;
+  }
+  .utility {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+  .ticker {
+    font-size: 10px;
+  }
+  .article-image img {
+    max-height: 480px;
+  }
+}
+
+/* Compact blog mastheads; the commentary starts on a full-width row. */
+.post-heading {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: start;
+  gap: 15px;
+  margin: 14px 0 16px;
+}
+.post-heading .article-image {
+  margin: 0;
+  padding: 0;
+  width: 110px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.post-heading .article-image img {
+  width: 100%;
+  height: auto;
+  max-height: 140px;
+  object-fit: contain;
+  filter: drop-shadow(2px 2px 0 #e97db5);
+}
+.post-heading h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  line-height: 1.1;
+}
+.post-heading .gossip-subtitle {
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+}
+.article-commentary {
+  clear: both;
+  margin: 15px 0;
+  line-height: 1.75;
+}
+@media (max-width: 600px) {
+  .post-heading {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .post-heading .article-image {
+    width: 80px;
+  }
+  .post-heading .article-image img {
+    max-height: 110px;
+  }
+  .post-heading h2 {
+    font-size: 22px;
+  }
+  .post-heading .gossip-subtitle {
+    font-size: 13px;
+  }
+}
+
+/* Pink, compact archive feed. Sidebar styling stays unchanged. */
+main#records{min-width:0;background:var(--baby);padding:16px 14px;display:block}
+main#records .section-intro,main#records .section-intro.music{background:transparent;border:0;box-shadow:none;padding:0 0 12px;margin-bottom:12px}
+.music main#records .section-intro{background:transparent;border:0;box-shadow:none}
+main#records article{background:transparent;border:0;box-shadow:none;padding:0 0 18px;margin:0 0 8px;overflow-wrap:break-word}
+main#records article:after{content:none}
+main#records .record-label{background:transparent;border:0;padding:0;font-size:10px}
+main#records .post-heading{display:grid;grid-template-columns:minmax(0,45%) minmax(0,1fr);align-items:center;gap:14px;margin:9px 0 10px}
+main#records .post-heading .article-image{width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+main#records .post-heading .article-image img{display:block;width:100%;height:auto;max-height:255px;object-fit:contain;background:transparent;filter:drop-shadow(3px 3px 0 #e97db5)}
+main#records .post-heading h2{font-size:25px;line-height:1.08;margin:0 0 9px}
+main#records .post-heading .gossip-subtitle{font-size:14px;line-height:1.4;margin:0}
+main#records .article-commentary{margin:8px 0 10px;line-height:1.6}
+main#records article>p{margin:8px 0 10px}
+@media(max-width:600px){main#records{padding:12px 10px}main#records .post-heading{grid-template-columns:minmax(0,43%) minmax(0,1fr);gap:10px}main#records .post-heading .article-image img{max-height:220px}main#records .post-heading h2{font-size:22px}main#records .post-heading .gossip-subtitle{font-size:13px}}
+@media(max-width:360px){main#records .post-heading h2{font-size:20px}main#records .post-heading .gossip-subtitle{font-size:12px}}
+
+/* Alternating collage rows, following the supplied arrangement sketch. */
+.culture main#records article{display:flow-root;position:relative;padding-bottom:18px;margin-bottom:5px}
+.culture main#records .post-heading{grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:19px;align-items:center;margin:10px 0}
+.culture main#records .post-heading .article-image{grid-column:1;grid-row:1;width:100%}
+.culture main#records .post-titles{grid-column:2;grid-row:1;min-width:0}
+.culture main#records .post-heading .article-image img{max-height:330px;width:100%;object-fit:contain}
+.culture main#records article:nth-of-type(even) .post-heading{grid-template-columns:minmax(0,1fr) minmax(0,49%)}
+.culture main#records article:nth-of-type(even) .post-heading .article-image{grid-column:2;grid-row:1}
+.culture main#records article:nth-of-type(even) .post-titles{grid-column:1;grid-row:1}
+.culture main#records article:nth-of-type(even) .record-label{display:block;text-align:right}
+.culture main#records .article-commentary{margin:8px 0 12px}
+.culture main#records article:nth-of-type(odd) .article-commentary{max-width:75%}
+.culture main#records article:nth-of-type(even) .article-commentary{margin-left:15%;max-width:85%}
+.culture main#records article:nth-of-type(even)>.source{margin-left:15%}
+.culture main#records .post-heading h2{font-size:27px;line-height:1.1}
+.culture main#records .post-heading .gossip-subtitle{font-size:15px;line-height:1.45}
+@media(min-width:1000px){.culture main#records article:nth-of-type(even){margin-top:-8px}.culture main#records .post-heading .article-image img{max-height:350px}}
+@media(max-width:600px){.culture main#records .post-heading{gap:12px;grid-template-columns:minmax(0,44%) minmax(0,1fr)}.culture main#records article:nth-of-type(even) .post-heading{grid-template-columns:minmax(0,1fr) minmax(0,46%)}.culture main#records .post-heading .article-image img{max-height:260px}.culture main#records .post-heading h2{font-size:22px}.culture main#records .post-heading .gossip-subtitle{font-size:13px}.culture main#records article:nth-of-type(odd) .article-commentary{max-width:100%}.culture main#records article:nth-of-type(even) .article-commentary{margin-left:0;max-width:100%}.culture main#records article:nth-of-type(even)>.source{margin-left:0}}
+@media(max-width:360px){.culture main#records .post-heading h2{font-size:19px}.culture main#records .post-heading .gossip-subtitle{font-size:12px}}
+
+/* Compact staggered feed based on the exported arrangement. */
+.culture main#records article{display:flow-root;position:relative;min-height:0;padding:0 0 14px;margin:0 0 5px;border:0;background:transparent}
+.culture main#records article .record-label{display:block;text-align:left;margin:0 0 8px}
+.culture main#records .post-heading{display:contents}
+.culture main#records .post-heading .article-image{float:left;width:46%;margin:0 18px 8px 0;position:relative}
+.culture main#records .post-heading .article-image img{width:100%;height:auto;max-height:300px;object-fit:contain}
+.culture main#records .post-titles{display:block;margin:0 0 0 50%;padding-top:28px}
+.culture main#records .post-heading h2{font-size:26px;line-height:1.08;margin:0 0 10px}
+.culture main#records .post-heading .gossip-subtitle{font-size:14px;line-height:1.45;margin:0 0 12px}
+.culture main#records article .article-commentary{clear:none;max-width:none;width:auto;margin:0 0 10px 50%;font-size:13px;line-height:1.6}
+.culture main#records article>.source{margin:0 0 12px 50%}
+/* The saved sequence turns images to the right from record 2 onward. */
+.culture main#records article:nth-of-type(2) .article-image,
+.culture main#records article:nth-of-type(n+3):nth-of-type(odd) .article-image{float:right;margin:0 0 8px 18px}
+.culture main#records article:nth-of-type(2) .post-titles,
+.culture main#records article:nth-of-type(n+3):nth-of-type(odd) .post-titles{margin:0 50% 0 0}
+.culture main#records article:nth-of-type(2) .article-commentary,
+.culture main#records article:nth-of-type(n+3):nth-of-type(odd) .article-commentary{margin:0 50% 10px 0}
+.culture main#records article:nth-of-type(2)>.source,
+.culture main#records article:nth-of-type(n+3):nth-of-type(odd)>.source{margin:0 0 12px}
+/* Text-only record retains the same compact flow. */
+.culture main#records #record-8 h2{margin:8px 0;font-size:26px}
+@media(max-width:600px){.culture main#records .post-heading .article-image{width:43%;margin-right:12px}.culture main#records .post-heading .article-image img{max-height:240px}.culture main#records .post-titles{padding-top:8px}.culture main#records .post-heading h2{font-size:22px}.culture main#records .post-heading .gossip-subtitle{font-size:13px}.culture main#records article:nth-of-type(2) .article-image,.culture main#records article:nth-of-type(n+3):nth-of-type(odd) .article-image{margin-left:12px}.culture main#records article .article-commentary{font-size:12px}}
+@media(max-width:420px){.culture main#records article .article-commentary,.culture main#records article:nth-of-type(2) .article-commentary,.culture main#records article:nth-of-type(n+3):nth-of-type(odd) .article-commentary{clear:both;margin:8px 0 10px}.culture main#records article>.source{margin:0 0 12px}.culture main#records .post-heading h2{font-size:20px}.culture main#records .post-titles{padding-top:0}}
+
+/* Layered gossip-blog sidebars. */
+aside.left,aside.right{position:relative;background:repeating-linear-gradient(0deg,#fffcfe 0 23px,#fce7ef 23px 24px);padding:13px 10px;border-inline:1px dashed #e69bb4;box-shadow:inset 3px 0 #fff,inset -3px 0 #fff}
+aside h3{position:relative;background:linear-gradient(180deg,#ed8aa7 0%,#b32b55 52%,#89213f 100%);border:2px outset #ffb9d0;padding:7px 6px;box-shadow:2px 3px 0 #df9cb150;letter-spacing:.6px;transform:rotate(-2deg);margin-top:20px;font-size:12px;color:#fff;text-shadow:1px 1px #741c3b}
+aside h3:nth-of-type(even){transform:rotate(2deg)}
+aside h3:first-child{margin-top:3px}
+aside p{font-size:12px;line-height:1.7}
+aside .bluebox{position:relative;background:linear-gradient(140deg,#e4f6ff,#bde9ff);border:3px double #a33d60;padding:12px 9px;box-shadow:4px 5px 0 #e4a1b660;transform:rotate(-2deg);margin:27px 0}
+aside .bluebox:before{content:;position:absolute;top:-9px;left:28%;width:47%;height:16px;background:#fff8f0a8;border-inline:1px dashed #ccab9f;transform:rotate(4deg)}
+aside .bluebox h3{background:transparent;border:0;box-shadow:none;transform:none;text-shadow:none;color:#8d2344;margin:3px 0 10px;padding:0}
+aside .sticker{position:relative;background:linear-gradient(145deg,#f4fbff,#bde9ff);border:4px double #a51d48;box-shadow:5px 5px 0 #f19ab8;transform:rotate(4deg);padding:18px 4px;margin:10px 0 30px;color:#642036;text-shadow:1px 1px white}
+aside .sticker:after{content:✦;position:absolute;right:-9px;bottom:-18px;font-size:35px;color:#e32d79;text-shadow:2px 2px white}
+aside details{background:#fff0f6;border:2px dashed #d67699;padding:10px 8px;box-shadow:3px 3px #f3cbda}
+aside summary{color:#a51d48;font-size:12px}
+aside.left>a{display:block;padding:9px 6px;background:#fff0f6;border:2px outset #f5bfd2;box-shadow:2px 2px #e5b1c2;transform:rotate(-2deg);font-size:11px;text-align:center}
+.section-intro .eyebrow{box-shadow:3px 3px #dd83a3;transform:rotate(-5deg);border:2px outset #e5f6ff}
+.source{box-shadow:2px 2px #e7b0c2}
+@media(max-width:900px){aside.left{padding:12px;background:#fffcfe}aside.left h3{margin:0}aside.left>a{margin:0}}
+@media(max-width:600px){aside.right{padding:15px 12px}aside .sticker{transform:rotate(2deg)}aside h3{margin-top:18px}}
+
+/* Handwritten marginalia. */
+.sidebar-scribble{margin:32px 2px 20px;padding:7px 0;color:#bd2b60;text-align:center;font:italic bold 18px/1.4 Comic Sans MS,Chalkboard SE,cursive;transform:rotate(-9deg);pointer-events:none;user-select:none}.sidebar-scribble span{display:block;text-decoration:underline wavy #e78bab;text-underline-offset:5px}.sidebar-scribble b{display:block;font:normal 46px/1 Comic Sans MS,cursive;margin:7px 0}.sidebar-scribble small{display:block;font-size:14px;transform:rotate(5deg)}.sidebar-scribble i{display:block;font-style:normal;letter-spacing:7px;margin-top:18px}.scribble-right{transform:rotate(7deg);margin-top:36px}.scribble-right b{transform:rotate(-12deg)}@media(max-width:900px){.left .sidebar-scribble{display:none}}
+
+/* Let doodles follow the entire archive height. */
+@media(min-width:901px){.layout{align-items:stretch}aside.left,aside.right{display:flex;flex-direction:column;min-width:0}aside.left>*,aside.right>*{flex-shrink:0}.sidebar-doodle-trail{flex:1 0 700px;display:flex;flex-direction:column;justify-content:space-around;gap:55px;padding:35px 0 55px}.margin-doodle{color:#bd2b60;text-align:center;font:italic bold 17px/1.5 Comic Sans MS,Chalkboard SE,cursive;transform:rotate(-9deg);user-select:none;pointer-events:none}.margin-doodle:nth-child(even){transform:rotate(8deg)}.margin-doodle span{display:block;text-decoration:underline wavy #e78bab;text-underline-offset:5px}.margin-doodle b{display:block;font:normal 40px/1.5 Comic Sans MS,cursive;margin-top:10px}.right .margin-doodle{transform:rotate(7deg)}.right .margin-doodle:nth-child(even){transform:rotate(-8deg)}}
+@media(max-width:900px){.sidebar-doodle-trail{display:none}}
+
+@media(min-width:901px){aside.left,aside.right{position:relative}.sidebar-doodle-trail{position:absolute;inset:0;display:block;padding:0;min-height:0;pointer-events:none}.sidebar-doodle-trail .margin-doodle{position:absolute;left:6px;right:6px;margin:0}.margin-doodle span{font-size:15px}.margin-doodle b{font-size:30px;margin-top:4px}}
+
+/* Solid masthead background. */
+.site>header{background:var(--baby);background-image:none}
+
+/* Research notes and compact listening comparisons. */
+.listening-links{display:flex;flex-direction:column;gap:7px;margin:12px 0 15px;padding:10px 12px;background:#e7f5ff;border-left:3px solid #a51d48}
+.listening-links>span{font:bold 10px/1.5 'Courier New',monospace;letter-spacing:1px;color:#7b2542}
+.listening-links a{font:12px/1.5 Tahoma,Arial,sans-serif;color:#8d2344;overflow-wrap:anywhere}
+.archive-credits{padding:20px 25px;background:#fff5fa;border-top:1px dashed #d67699;font:12px/1.65 Verdana,sans-serif}
+.archive-credits h2{font:900 25px/1.2 Impact,'Arial Black',sans-serif;color:#a51d48;text-transform:uppercase}
+.archive-credits details{margin:12px 0;padding:9px 12px;background:#fffcfe;border:1px dashed #dfadc1}
+.archive-credits li{margin:10px 0;overflow-wrap:anywhere}.archive-credits summary{font-weight:bold}
+#about p{line-height:1.7}
