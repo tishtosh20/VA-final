@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const localPreview=location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  const editorAvailable=localPreview&&new URLSearchParams(location.search).get('edit')==='1';
   const page=document.body.classList.contains('music')?'music':'culture';
   const defaultPositions=page==="culture"?{"site-sticker-0":{"x":0.15981308411214953,"y":236.93333435058594,"width":0.06635514018691589,"angle":-18.999983715774096,"free":true},"site-sticker-1":{"x":0.8208099080023364,"y":217.60000610351562,"width":0.041121495327102804,"angle":14.000002009899058,"free":true},"record-10-0":{"x":0.005434782608695652,"y":-22},"record-10-5":{"x":0.14403426981417933,"y":3733.4332885742188,"width":0.10747663551401869,"angle":-12.000012571476546,"free":true},"record-9-5":{"x":0.7141589013215537,"y":3245.11669921875,"width":0.15046728971962617,"angle":9.999987517730313,"free":true},"copy-1797235646221-0xel":{"x":0.4798131069290304,"y":3077.11669921875,"width":0.09158878504672897,"angle":9.999987517730313,"free":true,"cloneOf":"record-9-5"},"record-7-5":{"x":-0.02864485410886391,"y":2470.6500396728516,"width":0.11962616822429907,"angle":-12.000012571476546,"free":true},"record-5-5":{"x":0.7911214953271029,"y":2176.000030517578,"width":0.13177570093457944,"angle":9.999987517730313,"free":true},"record-3-5":{"x":0.13928348149094627,"y":1574.7666931152344,"width":0.09626168224299066,"angle":-12.000012571476546,"free":true},"record-1-5":{"x":0.9302024770005841,"y":1151.2333679199219,"width":0.1252336448598131,"angle":9.999987517730313,"free":true},"edge-pink-gem-star":{"x":0.10369158593293665,"y":1203.2833251953125,"width":0.08411214953271028,"angle":-17.0000120908694,"free":true},"edge-blue-gem-star":{"x":0.13420558465975485,"y":2142.300018310547,"width":0.06822429906542056,"angle":15.999975600940243,"free":true},"edge-pink-nooo":{"x":0.7877725476416473,"y":1783.8499450683594,"width":0.13177570093457944,"angle":11.000002265588616,"free":true},"edge-kitty-reaction":{"x":-0.07940809303354994,"y":1761.8332824707031,"width":0.14205607476635515,"angle":-12.000012571476546,"free":true},"edge-pink-thinking":{"x":-0.048644862665194216,"y":2798.7832641601562,"width":0.12710280373831775,"angle":-15.999975600940243,"free":true},"edge-regina-reaction":{"x":0.9442990882374416,"y":3597.9999389648438,"width":0.1542056074766355,"angle":9.999987517730313,"free":true}}:{};
   const storageKey='as-seen-before-layout-v2-'+page+(page==='culture'?'-cfb2ca868a':'');
@@ -40,6 +42,7 @@
   <div class="sticker-controls" hidden><strong>Selected sticker</strong><div class="layout-editor-actions"><button type="button" data-action="smaller">− Smaller</button><button type="button" data-action="bigger">+ Bigger</button><button type="button" data-action="duplicate">Duplicate</button><button type="button" data-action="delete">Delete</button></div><label>Size <input type="range" min="30" max="350" step="1" aria-label="Sticker size"><output></output></label></div>
   <div class="layout-editor-actions"><button type="button" data-action="save">Save layout</button><button type="button" data-action="export">Export layout</button><button type="button" data-action="import">Import layout</button><button type="button" data-action="reset">Reset layout</button><button type="button" data-action="cancel">Cancel changes</button></div>
   <small>Saved in this browser. Export a backup to use elsewhere. Small screens use the regular layout.</small></div><p role="status" aria-live="polite"></p><input class="layout-import" type="file" accept="application/json,.json" hidden>`;
+  panel.hidden=!editorAvailable;
   document.body.append(panel);
   const status=text=>{panel.querySelector('[role="status"]').textContent=text;};
   function select(key){
@@ -127,7 +130,7 @@
   if(valid(defaultPositions)){saved=clone(defaultPositions);restore(defaultPositions);}
   try{const data=JSON.parse(localStorage.getItem(storageKey));if(valid(data)){saved=clone(data);restore(data);}}catch(_){}
   function setEditing(value){
-    editing=value&&!narrow.matches;document.body.classList.toggle('layout-editing',editing);
+    editing=editorAvailable&&value&&!narrow.matches;document.body.classList.toggle('layout-editing',editing);
     panel.querySelector('.layout-editor-tools').hidden=!editing;
     const toggle=panel.querySelector('[data-action="toggle"]');toggle.setAttribute('aria-pressed',String(editing));toggle.textContent=editing?'✓ Finish editing':'✥ Edit layout';
     pieces.forEach(el=>{if(editing)el.setAttribute('tabindex','0');else if(el.tagName!=='A')el.removeAttribute('tabindex');});select(selected);
